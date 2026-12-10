@@ -3,9 +3,7 @@ let num2;
 let operator;
 
 let equal;
-let result ;
-  
-
+let result;
 
 let nums = document.querySelectorAll(".buttons .num");
 let opts = document.querySelectorAll(".buttons .opt");
@@ -57,30 +55,30 @@ function secNum(evt) {
 }
 
 function final() {
-switch (operator) {
-  case "+":
-    result = num1 + num2;
-    break;
-  case "-":
-    result = num1 - num2;
-    break;
-  case "*":
-    result = num1 * num2;
-    break;
-  case "/":
-    result = num1 / num2;
-    break;
-  case "%":
-    result = num1 % num2;
-    break;
-  case "**":
-    result = num1 ** num2;
-    break;
+  switch (operator) {
+    case "+":
+      result = num1 + num2;
+      break;
+    case "-":
+      result = num1 - num2;
+      break;
+    case "*":
+      result = num1 * num2;
+      break;
+    case "/":
+      result = num1 / num2;
+      break;
+    case "%":
+      result = num1 % num2;
+      break;
+    case "**":
+      result = num1 ** num2;
+      break;
 
-  default:
-    break;
-}
-  p.textContent= result;
+    default:
+      break;
+  }
+  p.textContent = result;
 }
 
 if (!operator) {
