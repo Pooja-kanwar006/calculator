@@ -1,6 +1,7 @@
 
 html{
 box-sizing: border-box;
+background-color: aqua;
 }
 .container{
 margin: 0;
