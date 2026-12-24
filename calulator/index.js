@@ -1,61 +1,81 @@
 let num1 = "";
-let num2="";
-let operator="";
+let num2 = "";
+let operator = "";
 
-let equal="";
 let result;
 
 let nums = document.querySelectorAll(".buttons .num");
 let opts = document.querySelectorAll(".buttons .opt");
 let AC = document.querySelector(".buttons .AC");
-let DEL = document.querySelector(".buttons .DEL");
+let DEL = document.querySelector(".buttons .del");
 let dis = document.querySelector(".display");
 let p = document.querySelector(".display p");
-let eql= document.querySelector(".eql")
+let eql = document.querySelector(".eql");
+console.log("result ", result);
 
-console.log(eql.textContent);
+//()=>console.log("clicked "))
 function firstNum(evt) {
-console.log("num2",num2)
-  if (!operator) {
   console.log("1st ");
-    let num = evt.target.textContent;
+  let num = evt.target.textContent;
 
-    p.textContent += num;
-    num1 = num1 += num;
-    num1 = Number(num1);
-    console.log("num1", num1);
-    
-    opts.forEach((opt) => {
-      opt.addEventListener("click", userOpt);
-    });
-  }else{   nums.forEach((num) => {
-      num.removeEventListener("click", firstNum);})
-}}
+  p.textContent += num;
+  num1 = num1 += num;
+  num1 = Number(num1);
+  console.log("num1", num1);
+}
+AC.addEventListener("click", () => {
+  ((p.textContent = ""), (num1 = ""));
+  num2 = "";
+  operator = "";
+
+  nums.forEach((num) => {
+    num.addEventListener("click", firstNum);
+  });
+
+  opts.forEach((opt) => {
+    opt.addEventListener("click", userOpt);
+  });
+
+  nums.forEach((num) => {
+    num.removeEventListener("click", secNum);
+  });
+  eql.removeEventListener("click", final);
+});
+DEL.addEventListener("click", () => {
+  p.textContent.slice(0, -1);
+});
+nums.forEach((num) => {
+  num.addEventListener("click", firstNum);
+});
+
+opts.forEach((opt) => {
+  opt.addEventListener("click", userOpt);
+});
 
 function userOpt(evt) {
-console.log("click")
-  if (!num2) {
+  console.log("clicked ");
+  nums.forEach((num) => {
+    console.log("clicked remove");
+    num.removeEventListener("click", firstNum);
+  });
+
+  nums.forEach((num) => {
+    num.addEventListener("click", secNum);
+  });
   let opInput = evt.target.textContent;
-    
-    nums.forEach((num) => {
-      num.addEventListener("click", secNum);
-    });
-     if(!operator){
-     console.log("clicked")
-     operator=opInput;
-     p.textContent+=operator;
-     console.log("1 op",operator);
-     }else{
-     if (opInput=="*" && operator=="*"){
-       operator += opInput;
-       console.log(" for **", operator);  
-     }else{ return}
-     }
-  
 
-
-    
-
+  if (operator.length == 0) {
+    operator = opInput;
+    p.textContent += opInput;
+  } else if (operator.length == 1) {
+    if (opInput === "*") {
+      operator += opInput;
+      p.textContent += opInput;
+    } else {
+      opts.forEach((opt) => {
+        opt.removeEventListener("click", userOpt);
+      });
+    }
   } else {
     opts.forEach((opt) => {
       opt.removeEventListener("click", userOpt);
@@ -64,32 +84,24 @@ console.log("click")
 }
 
 function secNum(evt) {
-  if (!equal) {
+  opts.forEach((opt) => {
+    opt.removeEventListener("click", userOpt);
+  });
   eql.addEventListener("click", final);
-    let N = "";
-    N += evt.target.textContent;
- console.log("Num", N);
-    p.textContent += N;
-    
-    num2 += N;
-    
-    num2 = Number(num2);
-    console.log("num2",num2);
-    
-  } else {
-     console.log("hopinf =",equal)
-    nums.forEach((num) => {
-      num.removeEventListener("click", secNum);
-      eql.addEventListener("click", final);
-    });
-  }
+  console.log("2st ");
+  let num = evt.target.textContent;
+
+  p.textContent += num;
+  num2 = num2 += num;
+  num2 = Number(num2);
+  console.log("num2", num2);
 }
 
 function final() {
-equal="=";
-console.log(equal);
-console.log(result);
-console.log("op",operator);
+  nums.forEach((num) => {
+    num.removeEventListener("click", secNum);
+  });
+
   switch (operator) {
     case "+":
       result = num1 + num2;
@@ -97,7 +109,7 @@ console.log("op",operator);
     case "-":
       result = num1 - num2;
       break;
-    case "**":
+    case "*":
       result = num1 * num2;
       break;
     case "/":
@@ -106,7 +118,7 @@ console.log("op",operator);
     case "%":
       result = num1 % num2;
       break;
-    case "*":
+    case "**":
       result = num1 ** num2;
       break;
 
@@ -114,29 +126,4 @@ console.log("op",operator);
       break;
   }
   p.textContent = result;
-  eql.removeEventListener("click", final);
 }
-
-if (!operator) {
-  nums.forEach((num) => {
-    num.addEventListener("click", firstNum);
-  });
-} else {
-  nums.forEach((num) => {
-    num.removeEventListener("click", firstNum);
-  });
-}
-AC.addEventListener("click", (e) => {
-  console.log(e);
-  num1="";
-  num2="";
-  operator="";
-  result=0;
- equal="";
-  p.textContent = "";
-   eql.removeEventListener("click", final);
-console.log(result);
-  nums.forEach((num) => {
-    num.addEventListener("click", firstNum);
-  });
-});
