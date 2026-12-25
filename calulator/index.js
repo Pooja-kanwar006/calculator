@@ -1,3 +1,8 @@
+// del ki fnc
+// overflow tackle
+
+
+
 let num1 = "";
 let num2 = "";
 let operator = "";
