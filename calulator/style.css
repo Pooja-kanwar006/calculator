@@ -5,8 +5,8 @@ background-color: aqua;
 }
 .container{
 margin: 0;
-max-width: 200px;
-height: 320px;
+max-width: 210px;
+height: 380px;
 background-color: rgba(30, 26, 26, 0.724);
 }
 button{
@@ -35,4 +35,11 @@ p{text-align: end;
   overflow-x: auto;
   text-align: left;
   scrollbar-width: none;
+}
+ body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+ 
 }
