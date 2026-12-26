@@ -28,3 +28,11 @@ font-size: 50px;
 }
 p{text-align: end;
 }
+
+
+.display p {
+  white-space: nowrap;
+  overflow-x: auto;
+  text-align: left;
+  scrollbar-width: none;
+}
